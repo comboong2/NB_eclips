@@ -1,0 +1,36 @@
+package Bank;
+
+public class TestOfBank {
+    public static void main(String[] args) {
+        // IAccount: 참조변수의 선언타입 – 호출가능한 메소드를 결정함
+        IAccount 홍, 김;
+
+        // NormalAccount: 참조변수의 실제타입 – 실제 호출될 클래스를 결정함
+        홍 = new NormalAccount(1,1000);
+        홍.showAccount();
+
+        홍.deposit(10000);
+        System.out.print("입금 10000: ");
+        홍.showAccount();
+        홍.withdraw(5000);
+        System.out.print("출금  5000: ");
+        홍.showAccount();
+        홍.withdraw(9000);
+        System.out.print("출금  9000: ");
+        홍.showAccount();
+        System.out.println();
+
+        // MinusAccount: 참조변수의 실제타입 – 실제 호출될 클래스를 결정함
+        김 = new MinusAccount(2000, 50000, 100000);
+        김.showAccount();
+        김.deposit(20000);
+        System.out.print("입금 20000: ");
+        김.showAccount();
+        김.withdraw(7000);
+        System.out.print("출금  7000: ");
+        김.showAccount();
+        김.withdraw(50000);
+        System.out.print("출금 50000: ");
+        김.showAccount();
+    } // end of main
+} // end of Bank
